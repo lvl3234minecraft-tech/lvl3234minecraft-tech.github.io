@@ -1,0 +1,441 @@
+<title>LvPrimeDG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Marketplace com Compra Protegida: seu pagamento fica em custódia até a entrega ser confirmada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: página escura de "cofre" — coluna central estreita, hero com o emblema,
+     a linha do tempo da custódia como peça central, e instalação passo a passo. */
+  :root {
+    color-scheme: dark;
+    --night: #070B19;        /* fundo azul noturno */
+    --vault: #0C1224;        /* superfícies */
+    --vault-hi: #111933;
+    --line: #22305A;         /* bordas */
+    --ink: #E6EEFF;          /* texto */
+    --muted: #9AA8CC;        /* texto secundário */
+    --cobalt: #3B82F6;       /* ação principal */
+    --cobalt-soft: #93C5FD;
+    --purple: #A855F7;       /* custódia / destaque */
+    --purple-soft: #D8B4FE;
+    --ok: #34D399;
+    --warn: #FBBF24;
+    --danger: #FB7185;
+    --display: "Chakra Petch", "Segoe UI", Roboto, system-ui, sans-serif;
+    --body: "Manrope", "Segoe UI", Roboto, system-ui, sans-serif;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--night);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 700; }
+  h3 { font-size: 1.15rem; font-weight: 600; }
+  p { margin: 0; }
+  a { color: var(--cobalt-soft); }
+  :focus-visible { outline: 2px solid var(--purple-soft); outline-offset: 3px; border-radius: 6px; }
+  .eyebrow {
+    font-family: var(--display); font-weight: 600; font-size: .8rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--purple-soft);
+  }
+  .lede { color: var(--muted); max-width: 40rem; font-size: 1.05rem; }
+  section { padding-block: clamp(3rem, 8vw, 5.5rem); }
+  section + section { border-top: 1px solid var(--line); }
+  .section-head { display: grid; gap: .75rem; margin-bottom: 2.25rem; }
+
+  /* ---------- cabeçalho ---------- */
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: rgba(7, 11, 25, .92);
+  }
+  header {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: rgba(7, 11, 25, .92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .brand span { font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; }
+
+  /* ---------- botões ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    font-family: var(--body); font-weight: 700; font-size: 1rem; text-decoration: none;
+    border-radius: 12px; padding: .85rem 1.4rem; min-height: 48px; cursor: pointer;
+    border: 1px solid transparent; transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn-primary { background: var(--cobalt); color: var(--night); }
+  .btn-primary:hover { background: var(--cobalt-soft); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .btn-sm { padding: .5rem .9rem; min-height: 40px; font-size: .9rem; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(2.5rem, 7vw, 4.5rem));
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+    background:
+      radial-gradient(40rem 22rem at 18% 30%, rgba(168, 85, 247, .16), transparent 70%),
+      radial-gradient(40rem 22rem at 82% 40%, rgba(59, 130, 246, .16), transparent 70%),
+      var(--night);
+    border-top: 0;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 4rem); align-items: center; }
+  .hero-copy { display: grid; gap: 1.25rem; min-width: 0; }
+  .hero h1 { font-size: clamp(2.3rem, 6.2vw, 4rem); font-weight: 700; letter-spacing: -.01em; }
+  .hero h1 em { font-style: normal; color: var(--purple-soft); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .meta { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .emblem { display: grid; place-items: center; }
+  .emblem img {
+    width: min(100%, 22rem); height: auto; aspect-ratio: 1; max-width: 100%; border-radius: 22%;
+    box-shadow: -1.5rem 0 4rem rgba(168, 85, 247, .35), 1.5rem 0 4rem rgba(59, 130, 246, .35);
+    animation: pulse 5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: -1.5rem 0 4rem rgba(168, 85, 247, .32), 1.5rem 0 4rem rgba(59, 130, 246, .32); }
+    50%      { box-shadow: -1.5rem 0 5rem rgba(168, 85, 247, .5),  1.5rem 0 5rem rgba(59, 130, 246, .5); }
+  }
+
+  /* ---------- custódia (linha do tempo real: a ordem importa) ---------- */
+  .escrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
+  .escrow::before {
+    content: ""; position: absolute; top: 1.35rem; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--cobalt), var(--purple), var(--purple), var(--ok));
+  }
+  .step { display: grid; justify-items: center; text-align: center; gap: .7rem; padding-inline: .5rem; min-width: 0; position: relative; }
+  .dot {
+    width: 2.7rem; height: 2.7rem; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; background: var(--night); border: 2px solid currentColor;
+  }
+  .step:nth-child(1) .dot { color: var(--cobalt-soft); }
+  .step:nth-child(2) .dot, .step:nth-child(3) .dot { color: var(--purple-soft); }
+  .step:nth-child(4) .dot { color: var(--ok); }
+  .step p { color: var(--muted); font-size: .92rem; max-width: 15rem; }
+  .chip {
+    display: inline-block; font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px;
+    background: rgba(168, 85, 247, .14); color: var(--purple-soft);
+  }
+  .chip.ok { background: rgba(52, 211, 153, .14); color: var(--ok); }
+  .chip.blue { background: rgba(59, 130, 246, .16); color: var(--cobalt-soft); }
+  .dispute {
+    margin-top: 2.25rem; display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--vault); border: 1px solid var(--line); border-left: 3px solid var(--warn);
+    border-radius: var(--radius); padding: 1.1rem 1.25rem;
+  }
+  .dispute svg { width: 24px; height: 24px; flex: none; color: var(--warn); margin-top: .15rem; }
+  .dispute p { color: var(--muted); }
+  .dispute strong { color: var(--ink); }
+
+  /* ---------- confiança ---------- */
+  .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+  .trust article { display: grid; gap: .5rem; align-content: start; padding: 1.25rem; border-radius: var(--radius); background: var(--vault); border: 1px solid var(--line); min-width: 0; }
+  .trust svg { width: 26px; height: 26px; color: var(--cobalt-soft); }
+  .trust p { color: var(--muted); font-size: .95rem; }
+
+  /* ---------- vendedores ---------- */
+  .sellers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: start; }
+  .sellers > div { min-width: 0; display: grid; gap: 1rem; }
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  .checklist li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .6rem; color: var(--muted); }
+  .checklist li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+  .checklist b { color: var(--ink); font-weight: 600; }
+  .gate {
+    background: var(--vault); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; display: grid; gap: .9rem;
+  }
+  .gate ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .45rem; color: var(--muted); }
+  .gate ol b { color: var(--ink); }
+
+  /* ---------- instalação (sequência real) ---------- */
+  .install { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; counter-reset: s; }
+  .install li { counter-increment: s; display: grid; gap: .5rem; align-content: start; padding: 1.2rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--vault); min-width: 0; }
+  .install li::before {
+    content: "Passo " counter(s); font-family: var(--display); font-weight: 600; font-size: .78rem;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt-soft);
+  }
+  .install p { color: var(--muted); font-size: .93rem; }
+  .install .ui { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .install-cta { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .note { color: var(--muted); font-size: .9rem; }
+
+  /* ---------- perguntas ---------- */
+  .faq { display: grid; gap: .6rem; max-width: 48rem; }
+  .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--vault); }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 1rem 1.15rem; font-weight: 600;
+    display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: var(--display); font-size: 1.3rem; color: var(--purple-soft); flex: none; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { padding: 0 1.15rem 1.1rem; color: var(--muted); }
+
+  /* ---------- rodapé ---------- */
+  footer { border-top: 1px solid var(--line); padding-block: 2rem 2.5rem; color: var(--muted); font-size: .85rem; }
+  footer .wrap { display: grid; gap: .6rem; }
+  footer strong { color: var(--ink); }
+
+
+  /* ---------- telas estreitas ---------- */
+  @media (max-width: 760px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .emblem { order: -1; }
+    .emblem img { width: min(62%, 15rem); }
+    .sellers { grid-template-columns: 1fr; }
+    .escrow { grid-template-columns: 1fr; gap: 1.4rem; }
+    .escrow::before { top: 1.35rem; bottom: 1.35rem; left: 1.35rem; right: auto; width: 2px; height: auto;
+      background: linear-gradient(180deg, var(--cobalt), var(--purple), var(--purple), var(--ok)); }
+    .step { grid-template-columns: 2.7rem 1fr; justify-items: start; text-align: left; column-gap: 1rem; row-gap: .25rem; padding-inline: 0; }
+    .step .dot { grid-row: span 3; }
+    .step p { max-width: none; }
+    header .btn-sm span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .emblem img { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="LvPrimeDG — início">
+      <img src="lvprimedg-mark.webp" alt="" width="32" height="32">
+      <span>LvPrimeDG</span>
+    </a>
+    <a class="btn btn-primary btn-sm" href="https://zxszvytvxnyyotbddtqf.supabase.co/storage/v1/object/public/downloads/lvprimedg-store.apk" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 21h14"/></svg>
+      <span>Baixar</span>
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Marketplace com Compra Protegida</p>
+        <h1>Seu dinheiro fica no cofre até <em>a entrega chegar</em>.</h1>
+        <p class="lede">
+          Compre jogos, arquivos, planilhas e itens digitais de lojas verificadas, com entrega na hora.
+          O vendedor só recebe depois que a entrega é confirmada.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://zxszvytvxnyyotbddtqf.supabase.co/storage/v1/object/public/downloads/lvprimedg-store.apk" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 21h14"/></svg>
+            Baixar para Android
+          </a>
+          <a class="btn btn-ghost" href="#instalar">Como instalar</a>
+        </div>
+        <p class="meta"><b>Grátis</b> · Sempre a versão mais recente · Android 7.0 ou superior · cerca de 27 MB</p>
+      </div>
+      <div class="emblem">
+        <img src="lvprimedg-emblem.webp" alt="Emblema LvPrimeDG: coroa, o nome LvPrimeDG e o símbolo do infinito em roxo e azul" width="384" height="384">
+      </div>
+    </div>
+  </section>
+
+  <section id="custodia">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Como funciona a custódia</p>
+        <h2>O pagamento só é liberado quando você recebe</h2>
+        <p class="lede">Cada compra passa por estas quatro etapas. Você acompanha o status no app, na aba Pedidos.</p>
+      </div>
+      <div class="escrow">
+        <div class="step">
+          <span class="dot">1</span>
+          <h3>Você paga</h3>
+          <p>O pedido é criado e o valor vai para a LvPrimeDG, não direto para o vendedor.</p>
+        </div>
+        <div class="step">
+          <span class="dot">2</span>
+          <h3>Fica em custódia</h3>
+          <span class="chip">Pago (em custódia)</span>
+          <p>O dinheiro fica retido. O vendedor vê o pedido, mas ainda não recebe.</p>
+        </div>
+        <div class="step">
+          <span class="dot">3</span>
+          <h3>Entrega confirmada</h3>
+          <span class="chip blue">Entregue</span>
+          <p>Itens digitais chegam pela entrega automática, e cada envio fica registrado.</p>
+        </div>
+        <div class="step">
+          <span class="dot">4</span>
+          <h3>Vendedor recebe</h3>
+          <span class="chip ok">Concluído</span>
+          <p>Quando você toca em "Recebi", ou depois do prazo sem reclamação, o valor é liberado.</p>
+        </div>
+      </div>
+      <div class="dispute">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <p><strong>Deu problema?</strong> Antes do prazo de liberação, abra uma disputa no pedido. A custódia fica congelada e a equipe LvPrimeDG analisa os registros da entrega para decidir: reembolso para você ou liberação para o vendedor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="confianca">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Por que confiar</p>
+        <h2>Quem vende aqui passou por verificação</h2>
+      </div>
+      <div class="trust">
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 9h4M14 13h4M6 17c.6-1.6 1.7-2.5 3-2.5s2.4.9 3 2.5"/></svg>
+          <h3>Lojas verificadas</h3>
+          <p>Todo vendedor envia documento com foto e dados legais. Nenhuma loja vende antes da aprovação manual da equipe.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          <h3>Produtos testados</h3>
+          <p>Cada anúncio é revisado, e a entrega automática é testada antes de ir para a prateleira com o selo Verificado.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>
+          <h3>Reputação calculada</h3>
+          <p>A nota vem de entregas concluídas e disputas resolvidas. Loja nova não começa com 5 estrelas, e disputa perdida pesa de verdade.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+          <h3>Entrega automática</h3>
+          <p>Itens digitais e in-game são entregues logo após o pagamento, com cada envio registrado como prova.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Seus dados protegidos</h3>
+          <p>O vendedor recebe só o necessário para a entrega, como manda a LGPD. Documentos ficam em armazenamento privado.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
+          <h3>Itens proibidos ficam de fora</h3>
+          <p>Contas roubadas, trapaças e itens que violam os termos dos jogos não são aceitos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="vendedores">
+    <div class="wrap sellers">
+      <div>
+        <p class="eyebrow">Para vendedores</p>
+        <h2>Venda sem estoque, com regras claras</h2>
+        <p class="lede">Jogos, arquivos .zip, planilhas, e-books e itens de jogos permitidos pelos termos de cada jogo. Tudo digital, sem estoque.</p>
+        <ul class="checklist">
+          <li><span><b>Painel da loja</b> com produtos, pedidos e valores em custódia.</span></li>
+          <li><span><b>Carrinhos abandonados</b>, sem expor quem é o comprador.</span></li>
+          <li><span><b>Modo manutenção</b> para pausar a loja sem apagar nada.</span></li>
+          <li><span><b>Entrega automática</b> por webhook, com teste antes de publicar.</span></li>
+          <li><span><b>Políticas legais prontas</b> para anexar a cada anúncio.</span></li>
+        </ul>
+      </div>
+      <div class="gate">
+        <h3>Como abrir sua loja</h3>
+        <ol>
+          <li>No app, toque em <b>Minha loja</b>.</li>
+          <li>Preencha os dados da loja e os <b>dados legais</b> (CPF ou CNPJ).</li>
+          <li>Envie seus <b>documentos</b> de identificação.</li>
+          <li>Aceite o <b>CDC, a LGPD, o Marco Civil</b> e as regras da plataforma.</li>
+          <li>Aguarde a <b>aprovação</b> da equipe LvPrimeDG.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Instalação</p>
+        <h2>Instale em menos de um minuto</h2>
+        <p class="lede">O LvPrimeDG é instalado direto pelo link oficial, fora da Play Store. Por isso o Android mostra alguns avisos. Eles são normais.</p>
+      </div>
+      <ol class="install">
+        <li>
+          <h3>Baixe o arquivo</h3>
+          <p>Toque em <span class="ui">Baixar para Android</span> e espere o download terminar.</p>
+        </li>
+        <li>
+          <h3>Abra o arquivo</h3>
+          <p>Toque na notificação do download ou abra <span class="ui">lvprimedg-store.apk</span> no app Arquivos.</p>
+        </li>
+        <li>
+          <h3>Permita a instalação</h3>
+          <p>Se o Android pedir, toque em <span class="ui">Configurações</span>, ative <span class="ui">Permitir desta fonte</span> e volte.</p>
+        </li>
+        <li>
+          <h3>Instale e crie sua conta</h3>
+          <p>Toque em <span class="ui">Instalar</span>. Se o Play Protect avisar, toque em <span class="ui">Mais detalhes</span> e <span class="ui">Instalar mesmo assim</span>.</p>
+        </li>
+      </ol>
+      <div class="install-cta">
+        <a class="btn btn-primary" href="https://zxszvytvxnyyotbddtqf.supabase.co/storage/v1/object/public/downloads/lvprimedg-store.apk" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 21h14"/></svg>
+          Baixar para Android
+        </a>
+        <p class="note">Baixe só por este link oficial. Cópias modificadas do app são bloqueadas automaticamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2>Antes de baixar</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>É seguro instalar fora da Play Store?</summary>
+          <p>Sim, desde que você baixe pelo link oficial desta página. O aviso do Play Protect aparece para qualquer app instalado fora da Play Store. O LvPrimeDG verifica a própria assinatura ao abrir e se bloqueia se tiver sido modificado.</p>
+        </details>
+        <details>
+          <summary>Funciona no iPhone?</summary>
+          <p>Ainda não. Por enquanto o LvPrimeDG está disponível só para Android 7.0 ou superior.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>Baixar e comprar é grátis. Os vendedores pagam uma taxa por venda concluída, mostrada no painel da loja.</p>
+        </details>
+        <details>
+          <summary>E se eu pagar e não receber?</summary>
+          <p>Abra uma disputa no pedido antes do prazo de liberação. O valor fica congelado em custódia até a equipe analisar os registros da entrega, e se a entrega não aconteceu você recebe o reembolso.</p>
+        </details>
+        <details>
+          <summary>O que pode ser vendido?</summary>
+          <p>Produtos digitais (jogos, arquivos, planilhas, e-books) e itens de jogos permitidos pelos termos de cada jogo. Contas roubadas, trapaças e qualquer item ilegal são proibidos.</p>
+        </details>
+        <details>
+          <summary>Como atualizo o app?</summary>
+          <p>Baixe de novo pelo mesmo link e instale por cima. Sua conta e seus pedidos continuam. Quando uma atualização for obrigatória, o próprio app avisa e mostra o botão de download.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>LvPrimeDG</strong> · Marketplace com Compra Protegida</p>
+    <p>Software protegido pela Lei nº 9.609/1998. Respeitamos o Código de Defesa do Consumidor (Lei 8.078/1990), a LGPD (Lei 13.709/2018) e o Marco Civil da Internet (Lei 12.965/2014).</p>
+  </div>
+</footer>
+
+
